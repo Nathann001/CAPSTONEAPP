@@ -1,0 +1,211 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* APP LAYOUT */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+ /* SIDEBAR */
+  .sidebar {
+    width: 120px;
+    background: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid #ddd;
+    z-index: 100;
+  }
+  
+  .sidebar-logo img {
+    width: 80px;
+    margin-bottom: 25px;
+  }
+  
+  /* SIDEBAR BUTTONS */
+  .side-btn {
+    background: none;
+    border: none;
+    color: #df5757;
+    width: 100%;
+    padding: 35px 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    transition: background 0.3s;
+  }
+  
+  .side-btn i {
+    font-size: 24px;
+  }
+  
+  .side-btn:hover,
+  .side-btn.active {
+    background: rgba(223, 87, 87, 0.12);
+    font-weight: bold;
+  }
+/* MAIN CONTENT AREA */
+.landing-bg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background-color: #fff;
+}
+
+/* Centered watermark logo behind content */
+.landing-bg::before {
+  content: "";
+  position: fixed; /* Fixed so it stays centered in the view */
+  inset: 0;
+  background-image: url('/images/angeles_city_logo.png');
+  background-size: 40%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== CAROUSEL (TOP SECTION) ===== */
+.bg-carousel {
+  position: relative;
+  width: 100%;
+  height: 450px;      /* Adjust height as needed */
+  background: #000;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-slide.active {
+  opacity: 1;
+}
+
+.bg-blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px);
+  opacity: 0.5;
+  transform: scale(1.1);
+}
+
+.bg-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 2;
+}
+
+/* PAGE CONTENT SECTIONS */
+.landing-header,
+.hero,
+.features,
+.landing-footer {
+  position: relative;
+  z-index: 10;
+}
+
+.landing-header {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.landing-header img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.landing-header h1 {
+  font-size: 34px;
+  color: #b30000;
+}
+
+.subtitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* HERO SECTION */
+.hero {
+  background: #f44336;
+  color: #fff;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto 50px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hero-img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  margin-bottom: 25px;
+}
+
+/* FEATURES CARDS */
+.features {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 20px 50px;
+}
+
+.feature-card {
+  background: #fff;
+  width: 250px;
+  padding: 30px 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-top: 4px solid #f44336;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: #b30000;
+}
+
+/* FOOTER */
+.landing-footer {
+  padding: 30px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  background: #f9f9f9;
+  margin-top: auto;
+}

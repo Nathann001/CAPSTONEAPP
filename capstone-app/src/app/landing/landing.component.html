@@ -1,0 +1,68 @@
+<div class="app-container">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="/images/angeles_city_logo.png" alt="Logo" />
+    </div>
+
+    <button class="side-btn active">
+      <i class="fas fa-house"></i>
+      <span>Home</span>
+    </button>
+    <button class="side-btn">
+      <i class="fas fa-folder"></i>
+      <span>Documents</span>
+    </button>
+    <button class="side-btn">
+      <i class="fas fa-phone"></i>
+      <span>Hotline</span>
+    </button>
+    <button class="side-btn">
+      <i class="fas fa-user"></i>
+      <span>Profile</span>
+    </button>
+  </aside>
+
+  <main class="landing-bg">
+
+    <div class="bg-carousel">
+      <div class="bg-slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentIndex">
+        <div class="bg-blur" [style.backgroundImage]="'url(' + slide + ')'"></div>
+        <div class="bg-image" [style.backgroundImage]="'url(' + slide + ')'"></div>
+      </div>
+    </div>
+
+    <header class="landing-header">
+      <img src="/images/angeles_city_logo.png" alt="Logo" />
+      <h1>ANGELES CITY</h1>
+      <p class="subtitle">WELCOME ANGELEÑOS</p>
+    </header>
+
+    <section class="hero">
+      <img class="hero-img" src="/images/acdrrmo-hotline.png" alt="Hero" />
+      <h2>DIGITAL SERVICES FOR EVERY ANGELEÑO</h2>
+      <p>Access city services anytime, anywhere.</p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>City Services</h3>
+        <p>Apply for permits, licenses, and certificates online.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Announcements</h3>
+        <p>Stay updated with the latest city news and advisories.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Community</h3>
+        <p>Engage with programs and initiatives in your barangay.</p>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      © 2026 Angeles City Government. All rights reserved.
+    </footer>
+
+  </main>
+</div>
